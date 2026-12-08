@@ -10,7 +10,16 @@ $brouillon = $commande['statut'] === 'BROUILLON';
     <dt>Statut</dt><dd><?= $h($statuts[$commande['statut']]) ?></dd>
     <dt>Observation</dt><dd><?= $h($commande['observation'] ?? '—') ?></dd>
     <dt>Total</dt><dd><?= $h($total) ?></dd>
-    <dt>Facture</dt><dd><?= $facture ? $h($facture['numero'] . ' — ' . $statuts[$facture['statut']]) : 'Aucune facture' ?></dd>
+    <dt>Facture</dt>
+    <dd>
+        <?php if ($facture): ?>
+            <a href="/factures/<?= $h($facture['id_facture']) ?>"><?= $h($facture['numero']) ?></a> — <?= $h($statuts[$facture['statut']]) ?>
+        <?php elseif ($gestionnaire && $commande['statut'] === 'VALIDEE'): ?>
+            <a href="/factures/nouveau/<?= $h($commande['id_commande']) ?>">Générer une facture</a>
+        <?php else: ?>
+            Aucune facture
+        <?php endif; ?>
+    </dd>
 </dl>
 
 <p class="actions">

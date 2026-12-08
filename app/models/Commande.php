@@ -103,7 +103,7 @@ final class Commande
 
     public function facture(int $id): ?array
     {
-        return $this->requete('SELECT numero, statut FROM facture WHERE id_commande = ?', [$id])->fetch(PDO::FETCH_ASSOC) ?: null;
+        return $this->requete('SELECT id_facture, numero, statut FROM facture WHERE id_commande = ?', [$id])->fetch(PDO::FETCH_ASSOC) ?: null;
     }
 
     public function mouvements(string $numero): array
