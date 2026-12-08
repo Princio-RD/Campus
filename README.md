@@ -1,10 +1,10 @@
 # Cahier des charges : application de gestion
 
-**Travail en binôme**
-**ITUniversity · Décembre 2026 · Travail en binôme**  
-**Équipe** — Princio et Iavo  
+**ITUniversity · Décembre 2026 · Travail en binôme**
+
+**Équipe** — Princio et Iavo
+
 **Statut** — Version de travail soumise à validation
-Décembre 2026 · ITUniversity
 
 ## 1. Contexte et objectif
 
@@ -81,6 +81,44 @@ Un client passe plusieurs commandes ; une commande contient plusieurs lignes ; c
 
 Démonstration attendue : s'inscrire, créer un client et une commande, filtrer une liste, tenter une action interdite, supprimer avec confirmation, consulter le tableau de bord.
 
+## Application du cahier des charges à la Boutique de Campus
+
+Le binôme a retenu une boutique de campus. L'employé enregistre les clients et saisit leurs commandes. Le gestionnaire supervise le catalogue, le stock, les factures et les encaissements. Princio prend en charge le socle, les comptes, le catalogue, le stock et le tableau de bord. Iavo prend en charge les clients, les commandes, les factures et les paiements.
+
+### Droits par écran
+
+| Écran | Visiteur | Utilisateur | Gestionnaire | Administrateur |
+| --- | --- | --- | --- | --- |
+| Connexion | Ouvre le formulaire | Accède à l’application | Accède à l’application | Rôle à valider |
+| Profil | Accès refusé | Gère son profil | Gère son profil | Rôle à valider |
+| Comptes | Accès refusé | Accès refusé | Crée et gère les comptes | Rôle à valider |
+| Catalogue et stock | Accès refusé | Consulte | Consulte et modifie | Rôle à valider |
+| Clients | Accès refusé | Consulte, crée et modifie | Gère les fiches et leur désactivation | Rôle à valider |
+| Commandes | Accès refusé | Gère ses commandes selon leur statut | Gère toutes les commandes selon leur statut | Rôle à valider |
+| Factures | Accès refusé | Consulte les factures de ses commandes | Consulte, génère, émet et supprime les brouillons | Rôle à valider |
+| Paiements | Accès refusé | Accès refusé | Enregistre, consulte et annule | Rôle à valider |
+| Tableau de bord | Accès refusé | Consulte ses indicateurs | Consulte les indicateurs globaux | Rôle à valider |
+
+Cette répartition reprend le [plan de travail du binôme](TODO.md#1-principe-de-répartition-pour-rester-indépendants).
+
+### Modèle de données
+
+Le [schéma SQL fourni](scripts/init.sql.sql) définit les attributs, les types, les clés et les contraintes. Chaque commande référence un client et un compte utilisateur. Ses lignes référencent les produits et conservent le prix unitaire de la commande. Une commande validée peut donner lieu à une facture qui reprend ses lignes. Une facture peut recevoir plusieurs paiements. Les mouvements retracent les entrées et sorties de stock par produit.
+
+### Points à valider avec l’enseignant
+
+- Le PDF prévoit quatre rôles. Le schéma fourni autorise `UTILISATEUR` et `GESTIONNAIRE`, et le plan du binôme confie provisoirement la gestion des comptes au gestionnaire. Les droits du rôle administrateur restent à valider.
+- Le PDF prévoit l’inscription et le mot de passe oublié par e-mail. La table `utilisateur` ne comporte pas d’adresse e-mail. Le plan propose la création des comptes et la réinitialisation du mot de passe par le gestionnaire. L’adaptation du scénario de démonstration reste à valider.
+- Le journal des actions est prévu dans un fichier dans le plan de travail. Le niveau avancé visé et les modalités de l’historique et de la corbeille restent à confirmer.
+
+### Suivi des livrables
+
+- [x] Dépôt Git et README.
+- [ ] Script SQL du schéma et jeu de données complet. Le schéma et le jeu Iavo sont présents. Le chargement complet dépend du jeu Princio.
+- [ ] Maquettes de l’interface avec les états de chargement, d’erreur et de liste vide.
+- [ ] Application fonctionnelle et démonstration en binôme.
+- [ ] Note de recherche distincte avec une réponse de 3 à 5 lignes par piste, une source fiable par réponse, les justifications techniques et les sources des valeurs chiffrées.
+
 ## Installation et lancement local
 
 Prérequis : PHP avec `pdo_sqlite`, Composer et le client `sqlite3` pour charger les données manuellement.
@@ -122,46 +160,60 @@ Ouvrir http://127.0.0.1:8000/dev_login.php?compte=vendeur1 pour créer la sessio
 
 Le travail d'Iavo est sur la branche `Iavo`. Faire un commit par étape terminée et vérifiée, par exemple `feat: préparer les données de démonstration Iavo` pour l'étape 0.
 
-## Liste de tâches (TODO)
+## Liste de tâches d’Iavo
 
-### Cadrage, recherche et conception
+Les tâches ci-dessous reprennent les lignes attribuées à Iavo dans [TODO.md](TODO.md). Les cases suivent l’avancement indiqué dans ce fichier. Chaque étape fait l’objet d’un commit distinct.
 
-- [ ] Choisir le contexte métier et adapter les noms et les libellés.
-- [ ] Définir les droits des quatre rôles dans un tableau.
-- [ ] Définir les entités, attributs, types, clés et contraintes, puis produire le schéma du modèle de données.
-- [ ] Répondre à chaque piste de recherche en 3 à 5 lignes avec au moins une source fiable.
-- [ ] Justifier les choix techniques, sourcer les valeurs chiffrées et signaler les points ouverts ou non résolus.
-- [ ] Préparer les maquettes, y compris les états de l'interface, puis les prototyper et les tester.
+### Étape 0 — Préparation
 
-### Niveau 1 — Socle
+- [ ] `seed_iavo.sql` : clients, commandes de chaque statut avec lignes, factures de chaque statut avec lignes, paiements valides et annulés
+- [ ] `Numero::next()` pour les numéros automatiques (RG48, RG59, RG66)
+- [ ] `dev_login.php` local, `.gitignore`, `README.md` (installation, lancement, branches, commits)
 
-- [ ] Mettre en place l'inscription, la connexion et la déconnexion.
-- [ ] Appliquer les droits des quatre rôles aux pages et aux actions.
-- [ ] Créer le menu, les routes par écran et la page introuvable.
-- [ ] Réaliser la liste paginée des clients et leurs fiches détaillées.
-- [ ] Ajouter les formulaires de création et de modification des clients avec validation.
-- [ ] Ajouter la suppression des clients avec confirmation.
-- [ ] Prévoir les messages de succès et d'erreur, le chargement et les états vides.
+### Étape 4 — Clients
 
-### Niveau 2 — Complet
+- [ ] Table `client` : tester des insertions invalides (référence en double, nom vide) (RG30)
+- [ ] Liste des clients (`/clients`) : tri, recherche (nom, référence, téléphone, e-mail), filtre actif, pagination, message « liste vide » (B4)
+- [ ] Détail d'un client : infos, commandes liées, factures liées, total facturé et solde dû, retour vers la liste (B5)
+- [ ] Création et modification : référence automatique, nom obligatoire, e-mail et téléphone vérifiés, `date_creation` (RG30, RG31, RG33, B6)
+- [ ] Désactivation et réactivation avec confirmation ; suppression définitive seulement sans commande ni facture (RG32, B7)
+- [ ] Droits : création et modification pour l'UTILISATEUR, désactivation pour le GESTIONNAIRE (RG34)
 
-- [ ] Gérer les produits et les commandes, avec leurs listes paginées, fiches détaillées, formulaires validés et suppressions avec confirmation.
-- [ ] Ajouter le tri, la recherche et les filtres aux listes.
-- [ ] Créer le tableau de bord avec des indicateurs clés et un graphique.
-- [ ] Permettre la modification du profil et du mot de passe.
+### Étape 5 — Commandes
 
-### Niveau 3 — Avancé
+- [ ] Tables `commande` et `ligne_commande` : tester des insertions invalides (quantité 0, produit en double, statut inconnu) (RG35, RG37)
+- [ ] Liste des commandes (`/commandes`) : numéro, client, utilisateur, date, statut, total calculé en une requête (`JOIN` et `SUM`, sans N+1) ; tri, recherche, filtres statut, client, date, utilisateur ; pagination ; l'UTILISATEUR ne voit que les siennes (RG46)
+- [ ] Création d'un brouillon : client actif, date du jour par défaut, observation, numéro automatique, utilisateur pris dans la session (RG35, RG36, RG48)
+- [ ] Détail d'une commande : infos, client, lignes avec sous-totaux, total, facture liée, mouvements de stock générés, actions selon le statut et le rôle ; 404 si inexistante, 403 si elle appartient à un autre (RG46, B5)
+- [ ] Lignes en brouillon : ajouter (produit actif, stock affiché), modifier la quantité, retirer ; prix copié, produit en double additionné (RG37 à RG40)
+- [ ] Validation : au moins une ligne, stock suffisant, puis transaction (statut, stock diminué, mouvement `SORTIE`) (RG41, RG42)
+- [ ] Annulation avec confirmation ; remise en stock une seule fois ; refus si une facture émise existe (RG43, RG44)
+- [ ] Suppression d'un brouillon avec confirmation : lignes puis commande dans une transaction (RG47, B7)
+- [ ] Test du stock : deux validations sur la dernière unité, la seconde doit être refusée
 
-- [ ] Permettre la réinitialisation du mot de passe oublié par e-mail.
-- [ ] Ajouter l'historique et la corbeille.
-- [ ] Ajouter le journal des actions (AuditLog).
+### Étape 6 — Factures
 
-### Livrables et démonstration
+- [ ] Tables `facture` et `ligne_facture` : tester des insertions invalides (deux factures pour une commande, statut inconnu) (RG49, RG50)
+- [ ] Générer une facture depuis une commande `VALIDEE` (GESTIONNAIRE) : facture `BROUILLON` et copie des lignes dans une transaction (RG49 à RG51, RG59)
+- [ ] Liste des factures (`/factures`) : numéro, client, commande, date, échéance, statut, total, payé, reste ; filtres statut, client, période, « échues » ; tri ; pagination
+- [ ] Détail d'une facture : lignes, totaux, paiements liés, liens vers la commande et le client, actions (émettre, payer), version imprimable (B5)
+- [ ] Émission : `date_facture`, `date_echeance` ≥ `date_facture`, lignes verrouillées (RG52, RG53)
+- [ ] Indicateur « échue » en texte et icône (RG56)
+- [ ] Suppression d'un brouillon avec confirmation : lignes puis facture (RG57, B7)
+- [ ] Droits : l'UTILISATEUR lit seulement les factures de ses commandes (RG58)
 
-- [ ] Préparer le dépôt Git et son README.
-- [ ] Fournir le script SQL du schéma et le jeu de données de démonstration.
-- [ ] Fournir les maquettes de l'interface.
-- [ ] Livrer l'application fonctionnelle.
-- [ ] Fournir la note de recherche avec les sources consultées.
-- [ ] Préparer la démonstration en binôme pour que chacun puisse présenter l'ensemble.
-- [ ] Vérifier le parcours de démonstration : s'inscrire, créer un client et une commande, filtrer une liste, tenter une action interdite, supprimer avec confirmation et consulter le tableau de bord.
+### Étape 7 — Paiements
+
+- [ ] Table `paiement` : tester des insertions invalides (montant 0, mode inconnu, référence en double) (RG60)
+- [ ] Enregistrer un paiement (GESTIONNAIRE) : facture `EMISE` ou `PARTIELLEMENT_PAYEE`, montant ≤ reste, mode, date non future, référence automatique ; recalcul du statut de la facture dans la même transaction (RG61 à RG63, RG55, RG66)
+- [ ] Liste des paiements (`/paiements`) : filtres mode, statut, période, facture ; tri ; pagination ; total affiché égal à la somme des lignes
+- [ ] Détail d'un paiement : facture, client, montant, mode, statut (B5)
+- [ ] Annulation d'un paiement avec confirmation et recalcul du statut de la facture (RG64, B7)
+- [ ] Test : trois paiements partiels mènent à `PARTIELLEMENT_PAYEE` puis `PAYEE` ; l'annulation du dernier ramène à `PARTIELLEMENT_PAYEE`
+- [ ] Droits : tout le module est réservé au GESTIONNAIRE (RG65)
+
+### Étape 9 — Intégration
+
+- [ ] Retirer `dev_login.php` : tout passe par le vrai `/login`
+
+La validation du contrat, les tests de bout en bout et la préparation de la démonstration se font en binôme. Voir [l’étape d’intégration](TODO.md#12-étape-9--intégration-et-qualité-ensemble).
