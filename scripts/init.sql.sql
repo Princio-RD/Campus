@@ -1,10 +1,3 @@
--- ============================================================
---  BOUTIQUE DE CAMPUS : schéma SQLite (version corrigée)
---  Sans trigger ni procédure.
---  À charger avec : sqlite3 data/boutique.db < database/schema.sql
---  Rappel : PRAGMA foreign_keys = ON doit aussi être exécuté
---  à chaque connexion PDO (il n'est pas conservé dans le fichier).
--- ============================================================
 
 PRAGMA foreign_keys = ON;
 
@@ -268,7 +261,7 @@ CREATE TABLE IF NOT EXISTS mouvement_stock (
 );
 
 -- ============================================================
--- 10. INDEX (SQLite n'indexe pas les clés étrangères tout seul)
+-- 10. INDEX 
 -- ============================================================
 
 CREATE INDEX IF NOT EXISTS idx_produit_categorie
