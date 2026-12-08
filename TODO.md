@@ -211,9 +211,9 @@ La colonne « Réalisé par » est pré-remplie avec la personne prévue, à cor
 | Layout commun, menus par rôle, fil d'Ariane, pages **403** et **404** (B3) | [ ] | … | Princio |
 | Configuration hors du code (`config.local.php` dans `.gitignore`) : aucun secret dans le dépôt (B1) | [ ] | … | Princio |
 | `seed_princio.sql` : 4 comptes, 4 catégories, 8 produits avec stock et mouvements, selon les identifiants fixes | [ ] | … | Princio |
-| `seed_iavo.sql` : clients, commandes de chaque statut avec lignes, factures de chaque statut avec lignes, paiements valides et annulés | [ ] | … | Iavo |
-| `Numero::next()` pour les numéros automatiques (RG48, RG59, RG66) | [ ] | … | Iavo |
-| `dev_login.php` local, `.gitignore`, `README.md` (installation, lancement, branches, commits) | [ ] | … | Iavo |
+| `seed_iavo.sql` : clients, commandes de chaque statut avec lignes, factures de chaque statut avec lignes, paiements valides et annulés | [x] | 2026-12-08 | Iavo |
+| `Numero::next()` pour les numéros automatiques (RG48, RG59, RG66) | [x] | 2026-12-08 | Iavo |
+| `dev_login.php` local, `.gitignore`, `README.md` (installation, lancement, branches, commits) | [x] | 2026-12-08 | Iavo |
 | Valider ensemble les règles *(à valider)* et le contrat de la section 1 | [ ] | … | Les deux |
 
 ---
@@ -271,12 +271,12 @@ La colonne « Réalisé par » est pré-remplie avec la personne prévue, à cor
 
 | Fonction | Fait | Date | Réalisé par |
 |---|---|---|---|
-| Table `client` : tester des insertions invalides (référence en double, nom vide) (RG30) | [ ] | … | Iavo |
-| Liste des clients (`/clients`) : tri, recherche (nom, référence, téléphone, e-mail), filtre actif, pagination, message « liste vide » (B4) | [ ] | … | Iavo |
-| Détail d'un client : infos, commandes liées, factures liées, total facturé et solde dû, retour vers la liste (B5) | [ ] | … | Iavo |
-| Création et modification : référence automatique, nom obligatoire, e-mail et téléphone vérifiés, `date_creation` (RG30, RG31, RG33, B6) | [ ] | … | Iavo |
-| Désactivation et réactivation avec confirmation ; suppression définitive seulement sans commande ni facture (RG32, B7) | [ ] | … | Iavo |
-| Droits : création et modification pour l'UTILISATEUR, désactivation pour le GESTIONNAIRE (RG34) | [ ] | … | Iavo |
+| Table `client` : tester des insertions invalides (référence en double, nom vide) (RG30) | [x] | 2026-12-08 | Iavo |
+| Liste des clients (`/clients`) : tri, recherche (nom, référence, téléphone, e-mail), filtre actif, pagination, message « liste vide » (B4) | [x] | 2026-12-08 | Iavo |
+| Détail d'un client : infos, commandes liées, factures liées, total facturé et solde dû, retour vers la liste (B5) | [x] | 2026-12-08 | Iavo |
+| Création et modification : référence automatique, nom obligatoire, e-mail et téléphone vérifiés, `date_creation` (RG30, RG31, RG33, B6) | [x] | 2026-12-08 | Iavo |
+| Désactivation et réactivation avec confirmation ; suppression définitive seulement sans commande ni facture (RG32, B7) | [x] | 2026-12-08 | Iavo |
+| Droits : création et modification pour l'UTILISATEUR, désactivation pour le GESTIONNAIRE (RG34) | [x] | 2026-12-08 | Iavo |
 
 ---
 

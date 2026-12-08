@@ -12,6 +12,10 @@ Une petite structure souhaite une application web pour gérer ses clients, ses p
 
 Ce document fixe l'essentiel. Les détails sont à rechercher, à décider et à justifier par le binôme.
 
+### Contexte retenu
+
+Le binôme a retenu une boutique de campus. L'employé enregistre les clients et saisit leurs commandes. Le gestionnaire supervise le catalogue, le stock, les factures et les encaissements.
+
 ## 2. Organisation et consignes
 
 - Le travail se fait en binôme : les deux membres participent à la recherche, à la conception et à la démonstration, et chacun sait présenter l'ensemble.
@@ -19,6 +23,10 @@ Ce document fixe l'essentiel. Les détails sont à rechercher, à décider et à
 - Justifier chaque choix technique (outil, méthode, bibliothèque).
 - Appuyer toute valeur chiffrée (taille, contraste, durée) sur une source citée.
 - Signaler clairement les points laissés ouverts ou non résolus.
+
+### Répartition du travail
+
+Princio prend en charge le socle, les comptes, le catalogue, le stock et le tableau de bord. Iavo prend en charge les clients, les commandes, les factures et les paiements.
 
 ## 3. Rôles
 
@@ -28,6 +36,24 @@ Ce document fixe l'essentiel. Les détails sont à rechercher, à décider et à
 - Administrateur : responsable des comptes et des droits.
 
 À définir : les droits précis de chaque rôle, sous forme de tableau.
+
+### Droits par écran — Boutique de Campus
+
+| Écran | Visiteur | Utilisateur | Gestionnaire | Administrateur |
+| --- | --- | --- | --- | --- |
+| Connexion | Ouvre le formulaire | Accède à l’application | Accède à l’application | Rôle à valider |
+| Profil | Accès refusé | Gère son profil | Gère son profil | Rôle à valider |
+| Comptes | Accès refusé | Accès refusé | Crée et gère les comptes | Rôle à valider |
+| Catalogue et stock | Accès refusé | Consulte | Consulte et modifie | Rôle à valider |
+| Clients | Accès refusé | Consulte, crée et modifie | Consulte, crée, modifie, désactive et réactive. Supprime les clients sans commande ni facture. | Rôle à valider |
+| Commandes | Accès refusé | Gère ses commandes selon leur statut | Gère toutes les commandes selon leur statut | Rôle à valider |
+| Factures | Accès refusé | Consulte les factures de ses commandes | Consulte, génère, émet et supprime les brouillons | Rôle à valider |
+| Paiements | Accès refusé | Accès refusé | Enregistre, consulte et annule | Rôle à valider |
+| Tableau de bord | Accès refusé | Consulte ses indicateurs | Consulte les indicateurs globaux | Rôle à valider |
+
+Cette répartition reprend le plan de travail du binôme dans `TODO.md`.
+
+- Le PDF prévoit quatre rôles. Le schéma fourni autorise `UTILISATEUR` et `GESTIONNAIRE`, et le plan du binôme confie provisoirement la gestion des comptes au gestionnaire. Les droits du rôle administrateur restent à valider.
 
 ## 4. Fonctionnalités attendues
 
@@ -44,6 +70,10 @@ Ce document fixe l'essentiel. Les détails sont à rechercher, à décider et à
 | Profil et paramètres | Modification du profil et du mot de passe | Quelles modifications demandent une vérification supplémentaire ? |
 | Retour utilisateur | Messages de succès et d'erreur, chargement, état vide | Quels états prévoir pour chaque écran ? Comment présenter une erreur sans détail technique ? |
 
+### Authentification à valider
+
+Le PDF prévoit l’inscription et le mot de passe oublié par e-mail. La table `utilisateur` ne comporte pas d’adresse e-mail. Le plan propose la création des comptes et la réinitialisation du mot de passe par le gestionnaire. L’adaptation du scénario de démonstration reste à valider.
+
 ## 5. Données
 
 Entités à prévoir : User, Customer, Category, Product, Order, OrderLine. Une entité AuditLog (journal des actions) est possible en niveau avancé.
@@ -51,6 +81,10 @@ Entités à prévoir : User, Customer, Category, Product, Order, OrderLine. Une 
 Un client passe plusieurs commandes ; une commande contient plusieurs lignes ; chaque ligne concerne un produit.
 
 À produire : les attributs, les types, les clés, les contraintes et un schéma du modèle de données.
+
+### Modèle de données de la Boutique de Campus
+
+Le schéma SQL fourni dans `scripts/init.sql.sql` définit les attributs, les types, les clés et les contraintes. Chaque commande référence un client et un compte utilisateur. Ses lignes référencent les produits et conservent le prix unitaire de la commande. Une commande validée peut donner lieu à une facture qui reprend ses lignes. Une facture peut recevoir plusieurs paiements. Les mouvements retracent les entrées et sorties de stock par produit.
 
 ## 6. Design d'interface
 
@@ -71,6 +105,10 @@ Un client passe plusieurs commandes ; une commande contient plusieurs lignes ; c
 - Niveau 2, complet : produits et commandes, tri, recherche, filtres, tableau de bord, profil.
 - Niveau 3, avancé : mot de passe oublié par e-mail, historique, corbeille, journal des actions.
 
+### Niveau avancé à confirmer
+
+Le journal des actions est prévu dans un fichier dans le plan de travail. Le niveau avancé visé et les modalités de l’historique et de la corbeille restent à confirmer.
+
 ## 8. Livrables
 
 - Dépôt Git avec un README
@@ -81,36 +119,6 @@ Un client passe plusieurs commandes ; une commande contient plusieurs lignes ; c
 
 Démonstration attendue : s'inscrire, créer un client et une commande, filtrer une liste, tenter une action interdite, supprimer avec confirmation, consulter le tableau de bord.
 
-## Application du cahier des charges à la Boutique de Campus
-
-Le binôme a retenu une boutique de campus. L'employé enregistre les clients et saisit leurs commandes. Le gestionnaire supervise le catalogue, le stock, les factures et les encaissements. Princio prend en charge le socle, les comptes, le catalogue, le stock et le tableau de bord. Iavo prend en charge les clients, les commandes, les factures et les paiements.
-
-### Droits par écran
-
-| Écran | Visiteur | Utilisateur | Gestionnaire | Administrateur |
-| --- | --- | --- | --- | --- |
-| Connexion | Ouvre le formulaire | Accède à l’application | Accède à l’application | Rôle à valider |
-| Profil | Accès refusé | Gère son profil | Gère son profil | Rôle à valider |
-| Comptes | Accès refusé | Accès refusé | Crée et gère les comptes | Rôle à valider |
-| Catalogue et stock | Accès refusé | Consulte | Consulte et modifie | Rôle à valider |
-| Clients | Accès refusé | Consulte, crée et modifie | Gère les fiches et leur désactivation | Rôle à valider |
-| Commandes | Accès refusé | Gère ses commandes selon leur statut | Gère toutes les commandes selon leur statut | Rôle à valider |
-| Factures | Accès refusé | Consulte les factures de ses commandes | Consulte, génère, émet et supprime les brouillons | Rôle à valider |
-| Paiements | Accès refusé | Accès refusé | Enregistre, consulte et annule | Rôle à valider |
-| Tableau de bord | Accès refusé | Consulte ses indicateurs | Consulte les indicateurs globaux | Rôle à valider |
-
-Cette répartition reprend le [plan de travail du binôme](TODO.md#1-principe-de-répartition-pour-rester-indépendants).
-
-### Modèle de données
-
-Le [schéma SQL fourni](scripts/init.sql.sql) définit les attributs, les types, les clés et les contraintes. Chaque commande référence un client et un compte utilisateur. Ses lignes référencent les produits et conservent le prix unitaire de la commande. Une commande validée peut donner lieu à une facture qui reprend ses lignes. Une facture peut recevoir plusieurs paiements. Les mouvements retracent les entrées et sorties de stock par produit.
-
-### Points à valider avec l’enseignant
-
-- Le PDF prévoit quatre rôles. Le schéma fourni autorise `UTILISATEUR` et `GESTIONNAIRE`, et le plan du binôme confie provisoirement la gestion des comptes au gestionnaire. Les droits du rôle administrateur restent à valider.
-- Le PDF prévoit l’inscription et le mot de passe oublié par e-mail. La table `utilisateur` ne comporte pas d’adresse e-mail. Le plan propose la création des comptes et la réinitialisation du mot de passe par le gestionnaire. L’adaptation du scénario de démonstration reste à valider.
-- Le journal des actions est prévu dans un fichier dans le plan de travail. Le niveau avancé visé et les modalités de l’historique et de la corbeille restent à confirmer.
-
 ### Suivi des livrables
 
 - [x] Dépôt Git et README.
@@ -118,6 +126,14 @@ Le [schéma SQL fourni](scripts/init.sql.sql) définit les attributs, les types,
 - [ ] Maquettes de l’interface avec les états de chargement, d’erreur et de liste vide.
 - [ ] Application fonctionnelle et démonstration en binôme.
 - [ ] Note de recherche distincte avec une réponse de 3 à 5 lignes par piste, une source fiable par réponse, les justifications techniques et les sources des valeurs chiffrées.
+
+### Avancement d’Iavo
+
+| Étape | État | Commit |
+| --- | --- | --- |
+| 0 — Préparation | Terminée · 3 tâches sur 3 | `fa202b2` |
+| 4 — Clients | Terminée · 6 tâches sur 6 | `8c7a887` |
+| 5 — Commandes | Prochaine étape | |
 
 ## Installation et lancement local
 
@@ -131,7 +147,7 @@ Copy-Item app/config/config_sample.php app/config/config.php
 composer start
 ```
 
-Ouvrir http://localhost:8000.
+Ouvrir `http://localhost:8000`.
 
 ### Jeu de données Iavo
 
@@ -154,7 +170,7 @@ $env:CAMPUS_DEV_LOGIN = '1'
 php -S 127.0.0.1:8000 -t public
 ```
 
-Ouvrir http://127.0.0.1:8000/dev_login.php?compte=vendeur1 pour créer la session locale. Les comptes `vendeur2` et `gestionnaire` sont également disponibles. Utiliser la même adresse `127.0.0.1` pour les pages de l'application afin de partager le cookie de session.
+Ouvrir `http://127.0.0.1:8000/dev_login.php?compte=vendeur1` pour créer la session locale. Les comptes `vendeur2` et `gestionnaire` sont également disponibles. Utiliser la même adresse `127.0.0.1` pour les pages de l'application afin de partager le cookie de session.
 
 ### Branche et commits
 
@@ -162,22 +178,22 @@ Le travail d'Iavo est sur la branche `Iavo`. Faire un commit par étape terminé
 
 ## Liste de tâches d’Iavo
 
-Les tâches ci-dessous reprennent les lignes attribuées à Iavo dans [TODO.md](TODO.md). Les cases suivent l’avancement indiqué dans ce fichier. Chaque étape fait l’objet d’un commit distinct.
+Les tâches ci-dessous reprennent les lignes attribuées à Iavo dans `TODO.md`. Les cases suivent l’avancement indiqué dans ce fichier. Chaque étape fait l’objet d’un commit distinct.
 
 ### Étape 0 — Préparation
 
-- [ ] `seed_iavo.sql` : clients, commandes de chaque statut avec lignes, factures de chaque statut avec lignes, paiements valides et annulés
-- [ ] `Numero::next()` pour les numéros automatiques (RG48, RG59, RG66)
-- [ ] `dev_login.php` local, `.gitignore`, `README.md` (installation, lancement, branches, commits)
+- [x] `seed_iavo.sql` : clients, commandes de chaque statut avec lignes, factures de chaque statut avec lignes, paiements valides et annulés
+- [x] `Numero::next()` pour les numéros automatiques (RG48, RG59, RG66)
+- [x] `dev_login.php` local, `.gitignore`, `README.md` (installation, lancement, branches, commits)
 
 ### Étape 4 — Clients
 
-- [ ] Table `client` : tester des insertions invalides (référence en double, nom vide) (RG30)
-- [ ] Liste des clients (`/clients`) : tri, recherche (nom, référence, téléphone, e-mail), filtre actif, pagination, message « liste vide » (B4)
-- [ ] Détail d'un client : infos, commandes liées, factures liées, total facturé et solde dû, retour vers la liste (B5)
-- [ ] Création et modification : référence automatique, nom obligatoire, e-mail et téléphone vérifiés, `date_creation` (RG30, RG31, RG33, B6)
-- [ ] Désactivation et réactivation avec confirmation ; suppression définitive seulement sans commande ni facture (RG32, B7)
-- [ ] Droits : création et modification pour l'UTILISATEUR, désactivation pour le GESTIONNAIRE (RG34)
+- [x] Table `client` : tester des insertions invalides (référence en double, nom vide) (RG30)
+- [x] Liste des clients (`/clients`) : tri, recherche (nom, référence, téléphone, e-mail), filtre actif, pagination, message « liste vide » (B4)
+- [x] Détail d'un client : infos, commandes liées, factures liées, total facturé et solde dû, retour vers la liste (B5)
+- [x] Création et modification : référence automatique, nom obligatoire, e-mail et téléphone vérifiés, `date_creation` (RG30, RG31, RG33, B6)
+- [x] Désactivation et réactivation avec confirmation ; suppression définitive seulement sans commande ni facture (RG32, B7)
+- [x] Droits : création et modification pour l'UTILISATEUR, désactivation pour le GESTIONNAIRE (RG34)
 
 ### Étape 5 — Commandes
 
@@ -216,4 +232,4 @@ Les tâches ci-dessous reprennent les lignes attribuées à Iavo dans [TODO.md](
 
 - [ ] Retirer `dev_login.php` : tout passe par le vrai `/login`
 
-La validation du contrat, les tests de bout en bout et la préparation de la démonstration se font en binôme. Voir [l’étape d’intégration](TODO.md#12-étape-9--intégration-et-qualité-ensemble).
+La validation du contrat, les tests de bout en bout et la préparation de la démonstration se font en binôme. Voir l’étape d’intégration dans `TODO.md`.
