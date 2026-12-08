@@ -1,17 +1,25 @@
 <?php
+declare(strict_types=1);
 
-/**********************************************
- *      FlightPHP Skeleton Sample Config      *
- **********************************************
- *
- * Copy this file to config.php and update values as needed.
- * All settings are required unless marked as optional.
- *
- * Example:
- *   cp app/config/config_sample.php app/config/config.php
- *
- * This file is NOT tracked by git. Store sensitive credentials here.
- **********************************************/
+$ds = DIRECTORY_SEPARATOR;
+
+/* ------------------------------------------------------------------
+ * Fichier .env (racine du projet)
+ *   DB_FILE   : nom du fichier SQLite à lire (dans data/)
+ *   DB_METHOD : development ou production
+ * ------------------------------------------------------------------ */
+$envFile = __DIR__ . $ds . '..' . $ds . '..' . $ds . '.env';
+$env = is_file($envFile) ? parse_ini_file($envFile, false, INI_SCANNER_RAW) : [];
+$env = is_array($env) ? $env : [];
+
+$dbFile = isset($env['DB_FILE']) ? trim((string) $env['DB_FILE']) : '';
+if ($dbFile === '') {
+	$dbFile = 'boutique.db';
+}
+$dbFile = ltrim($dbFile, '/\\');
+
+$dbMethod = isset($env['DB_METHOD']) ? strtolower(trim((string) $env['DB_METHOD'])) : 'development';
+$debug = ($dbMethod === 'development');
 
 /**********************************************
  *         Application Environment            *
@@ -21,6 +29,7 @@ date_default_timezone_set('UTC');
 
 // Error reporting level (E_ALL recommended for development)
 error_reporting(E_ALL);
+ini_set('display_errors', $debug ? '1' : '0');
 
 // Character encoding
 if (function_exists('mb_internal_encoding') === true) {
@@ -29,7 +38,7 @@ if (function_exists('mb_internal_encoding') === true) {
 
 // Default Locale Change as needed or feel free to remove.
 if (function_exists('setlocale') === true) {
-	setlocale(LC_ALL, 'en_US.UTF-8');
+	setlocale(LC_ALL, 'fr_FR.UTF-8');
 }
 
 /**********************************************
@@ -66,22 +75,8 @@ return [
 	 *         Database Settings          *
 	 **************************************/
 	'database' => [
-		// MySQL Example:
-		// 'host'     => 'localhost',      // Database host (e.g., 'localhost', 'db.example.com')
-		// 'dbname'   => 'your_db_name',   // Database name (e.g., 'flightphp')
-		// 'user'     => 'your_username',  // Database user (e.g., 'root')
-		// 'password' => 'your_password',  // Database password (never commit real passwords)
-
-		// SQLite Example:
-		// 'file_path' => __DIR__ . $ds . '..' . $ds . 'database.sqlite', // Path to SQLite file
+		// Chemin absolu du fichier SQLite lu, construit depuis DB_FILE.
+		'file_path' => __DIR__ . $ds . '..' . $ds . '..' . $ds . 'data' . $ds . $dbFile,
+		'method'    => $dbMethod,
 	],
-
-	// Google OAuth Credentials
-	// 'google_oauth' => [
-	//     'client_id'     => 'your_client_id',     // Google API client ID
-	//     'client_secret' => 'your_client_secret', // Google API client secret
-	//     'redirect_uri'  => 'your_redirect_uri',  // Redirect URI for OAuth callback
-	// ],
-
-	// Add more configuration sections below as needed
 ];

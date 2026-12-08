@@ -4,3 +4,9 @@ app/config/config.php
 composer.lock
 .vagrant/
 .runway-creds.json
+
+# Base de données locale
+data/
+
+# Configuration locale : aucun secret dans le dépôt (B1)
+.env

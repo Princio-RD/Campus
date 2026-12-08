@@ -2,7 +2,6 @@
 
 use flight\Engine;
 use flight\database\PdoWrapper;
-use flight\debug\database\PdoQueryCapture;
 use flight\debug\tracy\TracyExtensionLoader;
 use Tracy\Debugger;
 
@@ -52,7 +51,7 @@ use Tracy\Debugger;
  *   - Debugger::$maxLen: max length of dumped variables
  *   - Debugger::$maxDepth: max depth of dumped structures
  *   - Debugger::$editor: configure clickable file links (see docs)
- *   - Debugger::$email: send error notifications to email
+ *   - Debugger::$email: send error notifications
  *
  * Example Tracy setups:
  *   Debugger::enable(); // Auto-detects environment
@@ -77,18 +76,13 @@ if (Debugger::$showBar === true && php_sapi_name() !== 'cli') {
 /**********************************************
  *           Database Service Setup           *
  **********************************************/
-// Uncomment and configure the following for your database:
+// SQLite : le fichier lu vient de DB_FILE (.env), résolu par config.php.
+$dsn = 'sqlite:' . $config['database']['file_path'];
 
-// MySQL Example:
-// $dsn = 'mysql:host=' . $config['database']['host'] . ';dbname=' . $config['database']['dbname'] . ';charset=utf8mb4';
-
-// SQLite Example:
-// $dsn = 'sqlite:' . $config['database']['file_path'];
-
-// Register Flight::db() service
-// In development, use PdoQueryCapture to log queries; in production, use PdoWrapper for performance.
-// $pdoClass = Debugger::$showBar === true ? PdoQueryCapture::class : PdoWrapper::class;
-// $app->register('db', $pdoClass, [ $dsn, $config['database']['user'] ?? null, $config['database']['password'] ?? null ]);
+$app->register('db', PdoWrapper::class, [ $dsn ], function ($db) {
+	// Ce réglage n'est pas conservé dans le fichier : à refaire à chaque connexion.
+	$db->exec('PRAGMA foreign_keys = ON');
+});
 
 /**********************************************
  *         Third-Party Integrations           *
