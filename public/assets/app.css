@@ -1,0 +1,106 @@
+:root {
+	--fond: #f4f5f7;
+	--carte: #ffffff;
+	--texte: #1f2933;
+	--texte-doux: #5f6b7a;
+	--accent: #1d4ed8;
+	--erreur-fond: #fde8e8;
+	--erreur-texte: #9b1c1c;
+	--bordure: #cbd2d9;
+}
+
+* {
+	box-sizing: border-box;
+}
+
+body {
+	margin: 0;
+	font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+	color: var(--texte);
+	background: var(--fond);
+}
+
+.page-login {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 100vh;
+	padding: 1.5rem;
+}
+
+.carte {
+	width: 100%;
+	max-width: 22rem;
+	padding: 2rem;
+	background: var(--carte);
+	border: 1px solid var(--bordure);
+	border-radius: 0.75rem;
+	box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
+}
+
+.carte h1 {
+	margin: 0;
+	font-size: 1.35rem;
+}
+
+.sous-titre {
+	margin: 0.25rem 0 1.5rem;
+	color: var(--texte-doux);
+	font-size: 0.9rem;
+}
+
+.champ {
+	margin: 0 0 1rem;
+	display: flex;
+	flex-direction: column;
+	gap: 0.35rem;
+}
+
+.champ label {
+	font-size: 0.9rem;
+	font-weight: 600;
+}
+
+.champ input {
+	padding: 0.6rem 0.7rem;
+	font: inherit;
+	color: inherit;
+	background: #fff;
+	border: 1px solid var(--bordure);
+	border-radius: 0.4rem;
+}
+
+.champ input:focus {
+	outline: 2px solid var(--accent);
+	outline-offset: 1px;
+}
+
+.actions {
+	margin: 1.5rem 0 0;
+}
+
+button {
+	width: 100%;
+	padding: 0.65rem 1rem;
+	font: inherit;
+	font-weight: 600;
+	color: #fff;
+	background: var(--accent);
+	border: 1px solid var(--accent);
+	border-radius: 0.4rem;
+	cursor: pointer;
+}
+
+button:hover {
+	background: #1e40af;
+}
+
+.message-erreur {
+	margin: 0 0 1rem;
+	padding: 0.6rem 0.75rem;
+	color: var(--erreur-texte);
+	background: var(--erreur-fond);
+	border: 1px solid #f5b5b5;
+	border-radius: 0.4rem;
+	font-size: 0.9rem;
+}

@@ -52,6 +52,10 @@ $router = $app->router();
  */
 require('routes.php');
 
+// Filtre global (RG08) : toute page hors /login exige une connexion, et une
+// session inactive depuis plus de 30 minutes est fermée (RG07).
+$app->before('start', [ new \app\middlewares\AuthMiddleware($app), 'before' ]);
+
 // At this point, your app should have all the instructions it needs and it'll
 // "start" processing everything. This is where the magic happens.
 $app->start();
