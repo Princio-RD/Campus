@@ -65,3 +65,4 @@ foreach (array_keys(ClientController::ACTIONS) as $action) {
 
 require __DIR__ . '/commandes.php';
 require __DIR__ . '/factures.php';
+require __DIR__ . '/paiements.php';

@@ -9,6 +9,8 @@
             <a href="<?= $h($url($chemin . '/modifier')) ?>">Modifier le brouillon</a>
             <a href="<?= $h($url($chemin . '/emettre')) ?>">Émettre la facture</a>
             <a href="<?= $h($url($chemin . '/supprimer')) ?>">Supprimer le brouillon</a>
+        <?php elseif ($gestionnaire && $reste > 0 && in_array($facture['statut'], ['EMISE', 'PARTIELLEMENT_PAYEE'], true)): ?>
+            <a href="/paiements/nouveau?facture=<?= $h($facture['id_facture']) ?>">Enregistrer un paiement</a>
         <?php endif; ?>
     </p>
 <?php endif; ?>
@@ -72,7 +74,13 @@
             <tbody>
             <?php foreach ($paiements as $paiement): ?>
                 <tr>
-                    <td><?= $h($paiement['reference']) ?></td>
+                    <td>
+                        <?php if ($gestionnaire && !$imprimer): ?>
+                            <a href="/paiements/<?= $h($paiement['id_paiement']) ?>"><?= $h($paiement['reference']) ?></a>
+                        <?php else: ?>
+                            <?= $h($paiement['reference']) ?>
+                        <?php endif; ?>
+                    </td>
                     <td><?= $h($paiement['date_paiement']) ?></td>
                     <td><?= $h($paiement['montant']) ?></td>
                     <td><?= $h(ucfirst(strtolower(str_replace('_', ' ', $paiement['mode_paiement'])))) ?></td>

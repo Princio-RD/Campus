@@ -95,7 +95,7 @@ final class Facture
         $lignes = $this->requete('SELECT l.*, p.libelle, p.reference, l.quantite * l.prix_unitaire AS sous_total
             FROM ligne_facture l JOIN produit p ON p.id_produit = l.id_produit
             WHERE l.id_facture = ? ORDER BY l.id_ligne_facture', [$id])->fetchAll(PDO::FETCH_ASSOC);
-        $paiements = $this->requete('SELECT reference, date_paiement, montant, mode_paiement, statut
+        $paiements = $this->requete('SELECT id_paiement, reference, date_paiement, montant, mode_paiement, statut
             FROM paiement WHERE id_facture = ? ORDER BY date_paiement DESC, id_paiement DESC', [$id])->fetchAll(PDO::FETCH_ASSOC);
         $total = array_sum(array_column($lignes, 'sous_total'));
         $paye = 0;
