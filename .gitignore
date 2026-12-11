@@ -7,6 +7,3 @@ composer.lock
 
 # Base de données locale
 data/
-
-# Configuration locale : aucun secret dans le dépôt (B1)
-.env
