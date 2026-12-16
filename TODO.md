@@ -344,6 +344,17 @@ Princio lit les tables de Iavo **en SQL seulement**, avec les formules de la sec
 
 ## 12. Étape 9 — Intégration et qualité (ensemble)
 
+### Vérifications locales d’Iavo — 2026-12-11
+
+Les routes FlightPHP ont été testées avec une base SQLite temporaire, le jeu de données Iavo, des comptes et des produits de test, et la connexion de développement.
+
+- **Commandes**. Création d’un brouillon, ajout d’une ligne, validation, refus de la seconde validation après épuisement de la dernière unité, remise en stock à l’annulation et suppression d’un brouillon. Les deux validations ont été exécutées successivement.
+- **Factures**. Génération à partir d’une commande validée, consultation, version imprimable, émission, liste filtrée sur les factures échues et refus d’annuler la commande après émission.
+- **Paiements**. Trois versements jusqu’au statut `PAYEE`, puis retour à `PARTIELLEMENT_PAYEE` après annulation du dernier. Refus d’un montant supérieur au solde et d’une seconde annulation. SQLite rejette aussi le montant nul, le mode inconnu et la référence dupliquée.
+- **Accès**. Visiteur refusé sur les quatre listes, paiement réservé au gestionnaire sur les routes testées, accès à une commande ou facture d’un autre vendeur refusé et retour 404 pour des identifiants inexistants.
+
+Restent à vérifier la validation simultanée sur deux connexions, les autres cas de la checklist, le scénario avec le vrai `/login` et le tableau de bord. La revue de la pull request fait partie de la définition de « terminé » de la section 14.
+
 | Fonction | Fait | Date | Réalisé par |
 |---|---|---|---|
 | Merger les deux branches dans `main`, résoudre les conflits de menu | [ ] | … | Les deux |
