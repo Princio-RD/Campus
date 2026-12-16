@@ -11,7 +11,8 @@ use flight\net\Router;
  */
 
 // This wraps all routes in the group with the SecurityHeadersMiddleware
-$router->group('', function(Router $router) use ($app) {
+$router->group('', function(Router $router) use ($app, $config) {
+	require __DIR__ . '/../routes/iavo.php';
 
 	$router->get('/', function() use ($app) {
 		$app->render('welcome', [ 'message' => 'You are gonna do great things!' ]);

@@ -1,0 +1,18 @@
+.facture-echue {
+    color: #8c2626;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.filtres .filtre-echeance input {
+    display: inline-block;
+}
+
+@media print {
+    .hors-impression { display: none; }
+    body, main { color: black; background: white; }
+    main { max-width: none; margin: 0; padding: 0; }
+    .tableau { overflow: visible; }
+    tr { break-inside: avoid; }
+    h2 { break-after: avoid; }
+}

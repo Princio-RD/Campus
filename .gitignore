@@ -4,3 +4,7 @@ app/config/config.php
 composer.lock
 .vagrant/
 .runway-creds.json
+/public/dev_login.php
+/data/boutique.db
+/data/boutique.db-*
+/logs/actions.log
